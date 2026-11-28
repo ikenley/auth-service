@@ -38,8 +38,6 @@ jobs:
         run: npm install -g npm@12.2.0
       - name: update-api
         run: cd api && npm update --save
-      - name: update-frontend
-        run: cd frontend && npm update --save
       - name: Commit and create PR
         uses: peter-evans/create-pull-request@v8
         with:
