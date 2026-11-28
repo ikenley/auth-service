@@ -12,6 +12,7 @@ jobs:
   update-packages:
     name: update packages
     runs-on: ubuntu-26.04
+    environment: cicd 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
