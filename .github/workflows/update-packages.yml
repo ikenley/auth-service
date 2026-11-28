@@ -3,7 +3,7 @@ name: update-npm-packages
 on:
   workflow_dispatch:
   schedule:
-    - cron: "14 3 * * 2" # At 03:14 on Tuesday
+    - cron: "14 3 * * 3" # At 03:14 on Tuesday
 permissions:
   id-token: write   # This is required for requesting the JWT
   contents: write    # This is required for actions/checkout
