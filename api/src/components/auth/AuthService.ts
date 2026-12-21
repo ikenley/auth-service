@@ -42,6 +42,14 @@ export default class AuthService {
 		this.logger = loggerProvider.provide("AuthService");
 	}
 
+	/** Validates the post-login/logout redirect. Local dev also allows
+	 *  localhost apps, which run on their own ports. */
+	private loginRequest(params: LoginRequestParams) {
+		return new LoginRequest(params, this.config.baseDomain, {
+			allowLocalhost: this.config.app.env === "local",
+		});
+	}
+
 	/** Initiate login for Cognito hosted UI:
 	 * https://docs.aws.amazon.com/cognito/latest/developerguide/login-endpoint.html
 	 * This is an Oauth 2.0 Authorization Code flow:
@@ -49,7 +57,7 @@ export default class AuthService {
 	 * This will return a redirect to the Amazon Cognito hosted UI.
 	 */
 	public async initiateLogin(params: LoginRequestParams) {
-		const req = new LoginRequest(params, this.config.baseDomain);
+		const req = this.loginRequest(params);
 		const { oathUrlPrefix, clientId } = this.config.cognito;
 		this.logger.info("initiateLogin", { req });
 
@@ -172,7 +180,7 @@ export default class AuthService {
 	 * This will return a redirect to the Amazon Cognito hosted UI.
 	 */
 	public async initiateLogout(params: LoginRequestParams) {
-		const req = new LoginRequest(params, this.config.baseDomain);
+		const req = this.loginRequest(params);
 		const { oathUrlPrefix, clientId } = this.config.cognito;
 		this.logger.info("initiateLogout", { req });
 

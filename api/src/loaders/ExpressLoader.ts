@@ -4,6 +4,7 @@ import express from "express";
 import helmet from "helmet";
 import methodOverride from "method-override";
 import morgan from "morgan";
+import { isBaseDomainUrl } from "../components/auth/baseDomain.ts";
 import { type ConfigOptions, getConfigOptions } from "../config/index.ts";
 import dependencyInjectionMiddleware from "../middleware/dependencyInjectionMiddleware.ts";
 import exceptionMiddleware from "../middleware/exceptionMiddleware.ts";
@@ -11,14 +12,20 @@ import type RouteService from "../routes/RouteService.ts";
 import type { Cradle } from "./cradle.ts";
 import logger from "./logger.ts";
 
-const getCorsOrigin = (config: ConfigOptions) => {
+/** Credentialed CORS for https origins on the base domain or a subdomain.
+ *  A suffix regex would also allow lookalikes like "evil" + baseDomain. */
+export const getCorsOrigin = (config: ConfigOptions) => {
 	const { baseDomain } = config;
 	if (!baseDomain) {
 		return undefined;
 	}
 
-	const domainPattern = baseDomain.replace(/\./g, "\\.");
-	return new RegExp(`${domainPattern}:?\\d*$`);
+	return (
+		origin: string | undefined,
+		callback: (err: Error | null, allow?: boolean) => void,
+	) => {
+		callback(null, origin !== undefined && isBaseDomainUrl(origin, baseDomain));
+	};
 };
 
 export default class ExpressLoader {
