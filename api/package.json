@@ -26,10 +26,10 @@
 		"url": "https://github.com/ikenley/auth-service"
 	},
 	"dependencies": {
-		"@aws-sdk/client-cognito-identity-provider": "^3.1189.0",
-		"@aws-sdk/client-dynamodb": "^3.1189.0",
-		"@aws-sdk/client-ssm": "^3.1189.0",
-		"@aws-sdk/lib-dynamodb": "^3.1189.0",
+		"@aws-sdk/client-cognito-identity-provider": "^3.1194.0",
+		"@aws-sdk/client-dynamodb": "^3.1194.0",
+		"@aws-sdk/client-ssm": "^3.1194.0",
+		"@aws-sdk/lib-dynamodb": "^3.1194.0",
 		"@codegenie/serverless-express": "^5.0.0",
 		"awilix": "^14.0.2",
 		"axios": "^1.22.0",
@@ -45,7 +45,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
-		"@types/aws-lambda": "^8.10.165",
+		"@types/aws-lambda": "^8.10.166",
 		"@types/cookie-parser": "^1.4.10",
 		"@types/cors": "^2.8.19",
 		"@types/express": "^5.0.6",
@@ -54,6 +54,6 @@
 		"@types/node": "^26.6.12",
 		"@types/supertest": "^7.2.1",
 		"supertest": "^7.3.2",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	}
 }
